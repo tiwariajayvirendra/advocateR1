@@ -1,393 +1,156 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
+import { useAdvocateProfile } from './hooks/useAdvocateProfile';
 import {
-  Navbar,
-  HeroAdvocate,
-  PracticeAreas,
-  CaseMetricsVisualizer,
-  PublishedWorks,
-  AdminChambersPortal,
-  AiLegalLab,
-  ConsultationScheduler,
-  SecureClientPortal,
-  ClientTestimonials,
-  AuthModal,
-  Footer
-} from './components';
-import { api } from './services/api';
-import {
-  AdvocateProfile,
-  PracticeArea,
-  CaseMetrics,
-  AdvocateWork,
-  Testimonial,
-  ClientDocument,
-  SecureMessage,
-  ConsultationBooking,
-  PaymentRecord,
-  UserAuth
-} from './types';
-import { Sparkles, Calendar, Lock, CheckCircle2 } from 'lucide-react';
+  Header,
+  Footer,
+  HeroSection,
+  AboutSection,
+  PracticeSection,
+  RecordSection,
+  CorporateSection,
+  ProcessSection,
+  ClosingContactSection
+} from './components/sections';
+import { OwnerAuthModal, OwnerDashboard, AdminTab } from './components/admin';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'practice' | 'works' | 'metrics' | 'ai-lab' | 'portal' | 'testimonials' | 'admin-portal'>('home');
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
-  const [selectedPracticeForLab, setSelectedPracticeForLab] = useState<string>('');
-  const [isChambersAdmin, setIsChambersAdmin] = useState<boolean>(false);
+  const {
+    profile,
+    inquiries,
+    isOwner,
+    storageMode,
+    ownerEmail,
+    toast,
+    saveProfile,
+    resetProfile,
+    uploadImage,
+    submitInquiry,
+    updateInquiryStatus,
+    deleteInquiry,
+    signInOwner,
+    signOutOwner,
+    exportJson,
+    importJson,
+    updateOwnerPin
+  } = useAdvocateProfile();
 
-  // App Data States
-  const [profile, setProfile] = useState<AdvocateProfile | null>(null);
-  const [practiceAreas, setPracticeAreas] = useState<PracticeArea[]>([]);
-  const [metrics, setMetrics] = useState<CaseMetrics | null>(null);
-  const [works, setWorks] = useState<AdvocateWork[]>([]);
-  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
-  const [documents, setDocuments] = useState<ClientDocument[]>([]);
-  const [messages, setMessages] = useState<SecureMessage[]>([]);
-  const [consultations, setConsultations] = useState<ConsultationBooking[]>([]);
-  const [payments, setPayments] = useState<PaymentRecord[]>([]);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [isStudioOpen, setIsStudioOpen] = useState(false);
+  const [studioTab, setStudioTab] = useState<AdminTab>('identity');
 
-  // Authenticated User state
-  const [user, setUser] = useState<UserAuth | null>({
-    id: "usr_client_821",
-    email: "ajaytripathi821@gmail.com",
-    name: "Ajay Tripathi",
-    role: "client",
-    provider: "google",
-    token: "oauth2_gsi_token_verified",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80"
-  });
-
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 4000);
-  };
-
-  const loadAllData = async () => {
-    try {
-      const [
-        profData,
-        pracData,
-        metData,
-        worksData,
-        testData,
-        docData,
-        msgData,
-        consData,
-        payData
-      ] = await Promise.all([
-        api.getProfile(),
-        api.getPracticeAreas(),
-        api.getMetrics(),
-        api.getWorks(),
-        api.getTestimonials(),
-        api.getDocuments(),
-        api.getMessages(),
-        api.getConsultations(),
-        api.getPayments()
-      ]);
-
-      setProfile(profData);
-      setPracticeAreas(pracData);
-      setMetrics(metData);
-      setWorks(worksData);
-      setTestimonials(testData);
-      setDocuments(docData);
-      setMessages(msgData);
-      setConsultations(consData);
-      setPayments(payData);
-    } catch (err) {
-      console.error('Error fetching data:', err);
+  const openOwnerEntry = (targetTab: AdminTab = 'identity') => {
+    setStudioTab(targetTab);
+    if (isOwner) {
+      setIsStudioOpen(true);
+    } else {
+      setIsAuthOpen(true);
     }
-  };
-
-  useEffect(() => {
-    loadAllData();
-  }, []);
-
-  const handleUploadWork = async (workData: Partial<AdvocateWork>) => {
-    try {
-      await api.submitWork(workData);
-      const updatedWorks = await api.getWorks();
-      setWorks(updatedWorks);
-      showToast('Legal work & case order published to public showcase successfully!');
-    } catch (err) {
-      console.error('Failed to post work:', err);
-      showToast('Failed to publish work. Please try again.');
-    }
-  };
-
-  const handleDeleteWork = async (id: string) => {
-    try {
-      await api.deleteWork(id);
-      const updatedWorks = await api.getWorks();
-      setWorks(updatedWorks);
-      showToast('Legal work removed from archive.');
-    } catch (err) {
-      console.error('Failed to delete work:', err);
-    }
-  };
-
-  const handleSaveDocToVault = async (doc: any) => {
-    try {
-      await api.uploadDocument({
-        title: doc.title,
-        category: doc.category,
-        content: doc.content,
-        fileSize: doc.fileSize,
-        uploadedBy: user?.name || 'Client',
-        tags: doc.tags || ['AI-Analyzed'],
-        aiSummary: doc.aiSummary
-      });
-      loadAllData();
-      showToast('Document and Gemini AI Summary saved to your Privileged Client Vault!');
-    } catch (err) {
-      console.error('Failed to save to vault:', err);
-    }
-  };
-
-  const handleBookingCompleted = (booking: ConsultationBooking) => {
-    loadAllData();
-    showToast(`Consultation confirmed for ${booking.date} at ${booking.timeSlot}! Video conferencing room initiated.`);
-  };
-
-  const handlePracticeSelect = (practice: PracticeArea) => {
-    setSelectedPracticeForLab(practice.title);
-    setActiveTab('ai-lab');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
-      
-      {/* Global Toast Notification */}
-      {toastMessage && (
-        <div className="fixed top-20 right-6 z-50 p-4 rounded-2xl bg-emerald-950 border border-emerald-700 text-emerald-200 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top-4 duration-300">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-          <span>{toastMessage}</span>
+    <div className="min-h-screen flex flex-col bg-[#0F1B2D] text-[#1A2332] font-sans">
+      {/* Subtle transient confirmation toast */}
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-lg bg-[#0F1B2D] text-[#FAF9F6] border border-[#B86A28]/50 shadow-xl text-[13px] flex items-center gap-2.5"
+        >
+          <CheckCircle2 className="w-4 h-4 text-[#D48A45] shrink-0" />
+          <span>{toast}</span>
         </div>
       )}
 
-      {/* Top Navigation */}
-      <Navbar
-        activeTab={activeTab}
-        profile={profile}
-        onSelectTab={(tab) => {
-          if (tab === 'overview') setActiveTab('home');
-          else if (tab === 'expertise') setActiveTab('practice');
-          else setActiveTab(tab as any);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onOpenBooking={() => setIsBookingModalOpen(true)}
-        onOpenAuth={() => setIsAuthModalOpen(true)}
-        user={user}
-        isChambersAdmin={isChambersAdmin}
-        setIsChambersAdmin={setIsChambersAdmin}
-        onLogout={() => {
-          setUser(null);
-          setIsChambersAdmin(false);
-          showToast('Signed out of Privileged Portal.');
-        }}
+      {/* Public Single-Profile Website */}
+      <Header
+        advocateName={profile.identity.name}
+        isOwner={isOwner}
+        onOpenOwner={() => openOwnerEntry('identity')}
       />
 
-      {/* Main Content Area */}
       <main className="flex-1">
-        
-        {/* Full Comprehensive Landing / Home View */}
-        {activeTab === 'home' && (
-          <div>
-            <HeroAdvocate
-              profile={profile}
-              metrics={metrics}
-              onBookConsultation={() => setIsBookingModalOpen(true)}
-              onOpenAiLab={() => {
-                setActiveTab('ai-lab');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              onOpenPortal={() => {
-                setActiveTab('portal');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
+        <HeroSection identity={profile.identity} />
 
-            <PublishedWorks
-              works={works}
-              isChambersAdmin={isChambersAdmin}
-              onOpenAdminPortal={() => {
-                setActiveTab('admin-portal');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
+        <AboutSection
+          about={profile.about}
+          motto={profile.identity.motto}
+          experiences={profile.experiences}
+          qualifications={profile.qualifications}
+          isOwner={isOwner}
+          onAddQualification={() => openOwnerEntry('qualifications')}
+        />
 
-            <CaseMetricsVisualizer
-              metrics={metrics}
-              onBookConsultation={() => setIsBookingModalOpen(true)}
-            />
+        <PracticeSection
+          corePractices={profile.corePractices}
+          detailedVerticals={profile.detailedVerticals}
+        />
 
-            <PracticeAreas
-              practiceAreas={practiceAreas}
-              onSelectPractice={handlePracticeSelect}
-              onBookConsultation={() => setIsBookingModalOpen(true)}
-            />
+        <RecordSection
+          forums={profile.recordForums}
+          pillars={profile.recordPillars}
+        />
 
-            <AiLegalLab
-              initialPracticeArea={selectedPracticeForLab}
-              onSaveToVault={handleSaveDocToVault}
-              onBookConsultation={() => setIsBookingModalOpen(true)}
-            />
+        <CorporateSection
+          clients={profile.corporateClients}
+          retainerServices={profile.retainerServices}
+          matters={profile.selectedMatters}
+        />
 
-            <ClientTestimonials
-              testimonials={testimonials}
-              onRefresh={loadAllData}
-              onBookConsultation={() => setIsBookingModalOpen(true)}
-            />
-          </div>
-        )}
+        <ProcessSection
+          steps={profile.processSteps}
+          retainershipSummary={profile.corporateRetainershipSummary}
+        />
 
-        {/* Practice Areas Specific Tab */}
-        {activeTab === 'practice' && (
-          <div className="pt-8">
-            <PracticeAreas
-              practiceAreas={practiceAreas}
-              onSelectPractice={handlePracticeSelect}
-              onBookConsultation={() => setIsBookingModalOpen(true)}
-            />
-          </div>
-        )}
-
-        {/* Landmark Works & Orders Specific Tab */}
-        {activeTab === 'works' && (
-          <div className="pt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <PublishedWorks
-              works={works}
-              isChambersAdmin={isChambersAdmin}
-              onOpenAdminPortal={() => {
-                setActiveTab('admin-portal');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
-          </div>
-        )}
-
-        {/* Admin Chambers Portal Tab */}
-        {activeTab === 'admin-portal' && (
-          <div className="pt-8">
-            <AdminChambersPortal
-              profile={profile}
-              consultations={consultations}
-              works={works}
-              onUpdateProfile={(newProfile) => {
-                setProfile(newProfile);
-                showToast(`Advocate details updated live! Website title is now "${newProfile.name}".`);
-              }}
-              onUpdateConsultations={(updatedCons) => {
-                setConsultations(updatedCons);
-                showToast('Consultation requests roster updated.');
-              }}
-              onUpdateWorks={(updatedWorks) => {
-                setWorks(updatedWorks);
-                showToast('Published legal thoughts & landmark rulings refreshed.');
-              }}
-            />
-          </div>
-        )}
-
-        {/* Case Metrics Specific Tab */}
-        {activeTab === 'metrics' && (
-          <div className="pt-8">
-            <CaseMetricsVisualizer
-              metrics={metrics}
-              onBookConsultation={() => setIsBookingModalOpen(true)}
-            />
-          </div>
-        )}
-
-        {/* Gemini AI Legal Intelligence Lab Tab */}
-        {activeTab === 'ai-lab' && (
-          <div className="pt-8">
-            <AiLegalLab
-              initialPracticeArea={selectedPracticeForLab}
-              onSaveToVault={handleSaveDocToVault}
-              onBookConsultation={() => setIsBookingModalOpen(true)}
-            />
-          </div>
-        )}
-
-        {/* Secure Client Portal & Vault Tab */}
-        {activeTab === 'portal' && (
-          <div className="pt-8">
-            <SecureClientPortal
-              documents={documents}
-              messages={messages}
-              consultations={consultations}
-              payments={payments}
-              user={user}
-              onRefreshData={loadAllData}
-              onOpenBooking={() => setIsBookingModalOpen(true)}
-            />
-          </div>
-        )}
-
-        {/* Testimonials Tab */}
-        {activeTab === 'testimonials' && (
-          <div className="pt-8">
-            <ClientTestimonials
-              testimonials={testimonials}
-              onRefresh={loadAllData}
-              onBookConsultation={() => setIsBookingModalOpen(true)}
-            />
-          </div>
-        )}
-
+        <ClosingContactSection
+          identity={profile.identity}
+          matterOptions={profile.corePractices.map((p) => p.title)}
+          onSubmitInquiry={submitInquiry}
+        />
       </main>
 
-      {/* Booking Modal Overlay */}
-      {isBookingModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-4xl w-full my-8 shadow-2xl relative">
-            <button
-              onClick={() => setIsBookingModalOpen(false)}
-              className="absolute top-6 right-6 text-slate-400 hover:text-white text-xs px-3 py-1.5 rounded-lg bg-slate-800 z-10"
-            >
-              Close ✕
-            </button>
-            <ConsultationScheduler
-              initialPracticeArea={selectedPracticeForLab}
-              onBookingComplete={handleBookingCompleted}
-              onClose={() => setIsBookingModalOpen(false)}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Authentication Modal */}
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        onLoginSuccess={(auth) => {
-          setUser(auth);
-          if (auth.role === 'admin' || auth.chambersAccess) {
-            setIsChambersAdmin(true);
-            setActiveTab('admin-portal');
-            showToast(`Welcome Advocate Counsel! Signed in as ${auth.name}.`);
-          } else {
-            showToast(`Welcome ${auth.name}! Signed in via Mobile / OAuth.`);
-          }
-        }}
-      />
-
-      {/* Footer */}
       <Footer
-        profile={profile}
-        onSelectNav={(tab) => {
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onOpenBooking={() => setIsBookingModalOpen(true)}
+        identity={profile.identity}
+        isOwner={isOwner}
+        onOpenOwner={() => openOwnerEntry('identity')}
       />
 
+      {/* Owner-Only Sign-In Modal */}
+      <OwnerAuthModal
+        isOpen={isAuthOpen}
+        ownerEmail={ownerEmail}
+        storageMode={storageMode}
+        onClose={() => setIsAuthOpen(false)}
+        onSignIn={(email, pin) => {
+          signInOwner(email, pin);
+          setIsStudioOpen(true);
+        }}
+      />
+
+      {/* Single-Profile Owner CRUD Studio */}
+      {isOwner && isStudioOpen && (
+        <OwnerDashboard
+          profile={profile}
+          inquiries={inquiries}
+          storageMode={storageMode}
+          ownerEmail={ownerEmail}
+          initialTab={studioTab}
+          onClose={() => setIsStudioOpen(false)}
+          onSignOut={() => {
+            signOutOwner();
+            setIsStudioOpen(false);
+          }}
+          onSaveProfile={saveProfile}
+          onUploadImage={uploadImage}
+          onUpdateInquiryStatus={updateInquiryStatus}
+          onDeleteInquiry={deleteInquiry}
+          onExportJson={exportJson}
+          onImportJson={importJson}
+          onResetProfile={resetProfile}
+          onUpdateOwnerPin={updateOwnerPin}
+        />
+      )}
     </div>
   );
 }
+
 export default App;

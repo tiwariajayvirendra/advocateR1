@@ -95,7 +95,7 @@ export const AiLegalLab: React.FC<AiLegalLabProps> = ({
   const [chatMessages, setChatMessages] = useState<{ role: 'user' | 'model'; text: string }[]>([
     {
       role: 'model',
-      text: 'Greetings. I am Senior Advocate Singhania’s AI Legal Counsel Assistant. You can ask me regarding statutory remedies, court filing procedures, arbitral rules, contract risk mitigation, or emergency injunction timelines. How may I assist your legal inquiry?'
+      text: 'Greetings. I am Adv. Utkarsh Pandey’s AI Legal Counsel Assistant. You can ask me regarding statutory remedies, court filing procedures, arbitral rules, contract risk mitigation, or emergency injunction timelines. How may I assist your legal inquiry?'
     }
   ]);
   const [chatInput, setChatInput] = useState<string>('');
@@ -163,7 +163,7 @@ export const AiLegalLab: React.FC<AiLegalLabProps> = ({
       const reply = await api.chatLegalAI(newMessages);
       setChatMessages([...newMessages, { role: 'model', text: reply }]);
     } catch (err) {
-      setChatMessages([...newMessages, { role: 'model', text: 'I apologize, but an error occurred while generating the legal assessment. Please consult Advocate Singhania directly.' }]);
+      setChatMessages([...newMessages, { role: 'model', text: 'I apologize, but an error occurred while generating the legal assessment. Please consult Adv. Utkarsh Pandey directly.' }]);
     } finally {
       setIsChatSending(false);
     }
@@ -195,57 +195,56 @@ export const AiLegalLab: React.FC<AiLegalLabProps> = ({
   };
 
   return (
-    <section className="py-16 bg-slate-950 border-b border-slate-800/60 relative">
-      {/* Background ambient lighting */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 bg-[#07080a] border-b border-white/[0.08] relative">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-xs font-semibold text-amber-300 mb-3 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-              Google Gemini AI Powered Legal Intelligence Engine
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Chambers AI Legal Analysis & Research Lab
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-[#d4a656] font-medium">
+              Statutory AI Intelligence
+            </p>
+            <h2
+              className="font-serif font-medium text-stone-50 tracking-[-0.015em] leading-[1.15]"
+              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
+            >
+              Chambers AI legal analysis & research lab
             </h2>
-            <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl font-light">
-              Harness free-tier Gemini statutory intelligence to scan contracts for liabilities, evaluate judicial case viability, and draft customized protective clauses.
+            <p className="text-stone-400 text-[15px] leading-relaxed font-light">
+              Scan contracts for liabilities, evaluate judicial case viability, and draft tailored protective clauses.
             </p>
           </div>
 
           {/* Module Switcher Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800 shadow-inner">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#111318] border border-white/[0.08] self-start lg:self-auto">
             <button
               onClick={() => setActiveTab('document')}
-              className={`px-3.5 py-2 text-xs font-medium rounded-lg flex items-center gap-1.5 transition-all ${
+              className={`px-3.5 py-2 text-[12px] font-medium rounded-md flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'document'
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#d4a656] text-[#090a0c] font-semibold'
+                  : 'text-stone-400 hover:text-stone-100'
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>Doc Summarizer & Risks</span>
+              <span>Doc Summarizer</span>
             </button>
             <button
               onClick={() => setActiveTab('insight')}
-              className={`px-3.5 py-2 text-xs font-medium rounded-lg flex items-center gap-1.5 transition-all ${
+              className={`px-3.5 py-2 text-[12px] font-medium rounded-md flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'insight'
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#d4a656] text-[#090a0c] font-semibold'
+                  : 'text-stone-400 hover:text-stone-100'
               }`}
             >
               <Scale className="w-3.5 h-3.5" />
-              <span>Case Viability Analyzer</span>
+              <span>Case Viability</span>
             </button>
             <button
               onClick={() => setActiveTab('clauses')}
-              className={`px-3.5 py-2 text-xs font-medium rounded-lg flex items-center gap-1.5 transition-all ${
+              className={`px-3.5 py-2 text-[12px] font-medium rounded-md flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'clauses'
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#d4a656] text-[#090a0c] font-semibold'
+                  : 'text-stone-400 hover:text-stone-100'
               }`}
             >
               <Gavel className="w-3.5 h-3.5" />
@@ -253,14 +252,14 @@ export const AiLegalLab: React.FC<AiLegalLabProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('assistant')}
-              className={`px-3.5 py-2 text-xs font-medium rounded-lg flex items-center gap-1.5 transition-all ${
+              className={`px-3.5 py-2 text-[12px] font-medium rounded-md flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'assistant'
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#d4a656] text-[#090a0c] font-semibold'
+                  : 'text-stone-400 hover:text-stone-100'
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Legal AI Chat</span>
+              <span>Legal Chat</span>
             </button>
           </div>
         </div>
@@ -443,7 +442,7 @@ export const AiLegalLab: React.FC<AiLegalLabProps> = ({
                   {aiSummary.recommendedClausesToAmend && (
                     <div className="space-y-1.5">
                       <span className="text-xs font-semibold text-indigo-300 uppercase tracking-wider">
-                        Advocate Singhania’s Strategic Amendments:
+                        Adv. Utkarsh Pandey’s Strategic Amendments:
                       </span>
                       <div className="space-y-1">
                         {aiSummary.recommendedClausesToAmend.map((rec, i) => (

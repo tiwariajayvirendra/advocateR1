@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Star, CheckCircle2, Award, MessageSquarePlus, Quote, ThumbsUp, ShieldCheck } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Star, MessageSquarePlus, X } from 'lucide-react';
 import { Testimonial } from '../types';
 import { api } from '../services/api';
 
@@ -41,6 +42,7 @@ export const ClientTestimonials: React.FC<ClientTestimonialsProps> = ({
       setClientRole('');
       setOutcome('');
       setFeedback('');
+      setRating(5);
       onRefresh();
     } catch (err) {
       console.error('Testimonial submission failed:', err);
@@ -50,158 +52,204 @@ export const ClientTestimonials: React.FC<ClientTestimonialsProps> = ({
   };
 
   return (
-    <section className="py-16 bg-slate-950/90 border-b border-slate-800/60 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section className="py-20 bg-[#0a0b0e] border-b border-white/[0.08]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-semibold text-amber-400 mb-3">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Verified Client Outcomes & Testimonials
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Trusted by Corporate Leaders, Innovators & Litigants
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-[#d4a656] font-medium">
+              Client Accounts
+            </p>
+            <h2
+              className="font-serif font-medium text-stone-50 tracking-[-0.015em] leading-[1.15]"
+              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
+            >
+              Trusted by corporate leaders and litigants
             </h2>
-            <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl font-light">
-              Real-world accounts of crisis management, courtroom advocacy, and high-value dispute settlements.
+            <p className="text-stone-400 text-[15px] leading-relaxed font-light">
+              Documented accounts of courtroom advocacy, crisis defense, and commercial dispute settlements.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={() => setIsSubmitOpen(true)}
-              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-amber-300 border border-amber-500/30 text-xs font-semibold flex items-center gap-1.5 shadow-sm"
+              className="px-4 py-2.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] text-stone-200 text-[13px] font-medium flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <MessageSquarePlus className="w-4 h-4 text-amber-400" />
-              <span>Submit Case Review</span>
+              <MessageSquarePlus className="w-4 h-4 text-[#d4a656]" />
+              <span>Submit Review</span>
             </button>
 
             <button
               onClick={onBookConsultation}
-              className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-md"
+              className="btn-brass px-5 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer whitespace-nowrap"
             >
-              <span>Consult Counsel</span>
+              Consult Counsel
             </button>
           </div>
         </div>
 
-        {/* Testimonials Cards Grid */}
+        {/* Clean Editorial Testimonial Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.map((test) => (
-            <div
+          {testimonials.map((test, idx) => (
+            <motion.figure
               key={test.id}
-              className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between hover:border-amber-500/30 transition-all shadow-lg relative group"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: (idx % 3) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              className="p-7 rounded-2xl bg-[#0e1015] border border-white/[0.08] flex flex-col justify-between gap-6 hover:border-[#d4a656]/30 transition-colors"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1 text-amber-400">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between gap-2 text-[12px]">
+                  <div className="flex items-center gap-0.5 text-[#d4a656]">
                     {[...Array(test.rating || 5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      <Star key={i} className="w-3.5 h-3.5 fill-[#d4a656] text-[#d4a656]" />
                     ))}
                   </div>
                   {test.verified && (
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
-                      Verified Outcome
+                    <span className="text-[11px] text-stone-400">
+                      Verified outcome
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed italic">
-                  "{test.feedback}"
-                </p>
+                <blockquote className="font-serif italic text-[15px] text-stone-200 leading-[1.7]">
+                  “{test.feedback}”
+                </blockquote>
 
-                <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-850 text-xs text-amber-300 font-medium">
-                  ⚖️ Outcome: <span className="text-slate-200 font-normal">{test.outcome}</span>
+                <div className="pt-4 border-t border-white/[0.07] text-[12px] text-stone-400">
+                  <span className="text-[#d4a656] font-medium">Outcome: </span>
+                  <span className="text-stone-300">{test.outcome}</span>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+              <figcaption className="flex items-end justify-between gap-3 pt-2">
                 <div>
-                  <div className="font-serif font-bold text-sm text-white">{test.clientName}</div>
-                  <div className="text-[11px] text-slate-400">{test.clientRole}</div>
+                  <div className="font-serif font-medium text-[15px] text-stone-50">
+                    {test.clientName}
+                  </div>
+                  <div className="text-[12px] text-stone-400 mt-0.5">
+                    {test.clientRole}
+                  </div>
                 </div>
-                <div className="text-[10px] text-slate-500">
+                <span className="text-[11px] font-mono text-stone-500 tabular-nums whitespace-nowrap">
                   {test.date}
-                </div>
-              </div>
-            </div>
+                </span>
+              </figcaption>
+            </motion.figure>
           ))}
         </div>
+      </div>
 
-        {/* Testimonial Submission Modal */}
+      {/* Submission Modal */}
+      <AnimatePresence>
         {isSubmitOpen && (
-          <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                <h4 className="font-serif text-lg font-bold text-white flex items-center gap-2">
-                  <MessageSquarePlus className="w-4 h-4 text-amber-400" />
-                  Submit Verified Client Testimonial
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-[#07080a]/85 backdrop-blur-md flex items-center justify-center p-4"
+            onClick={() => setIsSubmitOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.985 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-[#0e1015] border border-white/[0.12] rounded-2xl max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-2xl"
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+                <h4 className="font-serif text-xl font-medium text-stone-50">
+                  Submit client review
                 </h4>
                 <button
                   onClick={() => setIsSubmitOpen(false)}
-                  className="text-slate-400 hover:text-white text-xs px-2 py-1 rounded bg-slate-800"
+                  className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-white/[0.08] cursor-pointer"
+                  aria-label="Close modal"
                 >
-                  ✕
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+              <form onSubmit={handleSubmit} className="space-y-4 text-[13px]">
                 <div>
-                  <label className="text-slate-400 block mb-1">Your Name / Corporation</label>
+                  <label className="text-stone-400 text-[12px] block mb-1.5">Your Name or Organization</label>
                   <input
                     type="text"
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder="e.g. Vikramaditya Sengupta"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#07080a] border border-white/[0.1] text-stone-100 focus:outline-none focus:border-[#d4a656]"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="text-slate-400 block mb-1">Designation & Company</label>
+                  <label className="text-stone-400 text-[12px] block mb-1.5">Designation & Company</label>
                   <input
                     type="text"
                     value={clientRole}
                     onChange={(e) => setClientRole(e.target.value)}
                     placeholder="e.g. Chief Risk Officer, Solaris Energy"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#07080a] border border-white/[0.1] text-stone-100 focus:outline-none focus:border-[#d4a656]"
                     required
                   />
                 </div>
 
-                <div>
-                  <label className="text-slate-400 block mb-1">Practice Area / Case Category</label>
-                  <input
-                    type="text"
-                    value={caseType}
-                    onChange={(e) => setCaseType(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-amber-500"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-stone-400 text-[12px] block mb-1.5">Practice Area</label>
+                    <input
+                      type="text"
+                      value={caseType}
+                      onChange={(e) => setCaseType(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#07080a] border border-white/[0.1] text-stone-100 focus:outline-none focus:border-[#d4a656]"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-stone-400 text-[12px] block mb-1.5">Rating</label>
+                    <div className="flex items-center gap-1.5 py-2">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setRating(star)}
+                          className="cursor-pointer"
+                          aria-label={`Rate ${star} stars`}
+                        >
+                          <Star
+                            className={`w-5 h-5 ${
+                              star <= rating ? 'fill-[#d4a656] text-[#d4a656]' : 'text-stone-600'
+                            }`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 <div>
-                  <label className="text-slate-400 block mb-1">Judicial / Settlement Outcome</label>
+                  <label className="text-stone-400 text-[12px] block mb-1.5">Judicial or Settlement Outcome</label>
                   <input
                     type="text"
                     value={outcome}
                     onChange={(e) => setOutcome(e.target.value)}
-                    placeholder="e.g. Ex-Parte Restraining Order Granted & Claim Fully Settled"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-amber-500"
+                    placeholder="e.g. Ex-parte restraining order granted"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#07080a] border border-white/[0.1] text-stone-100 focus:outline-none focus:border-[#d4a656]"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="text-slate-400 block mb-1">Testimonial Commentary</label>
+                  <label className="text-stone-400 text-[12px] block mb-1.5">Commentary</label>
                   <textarea
                     rows={4}
                     value={feedback}
                     onChange={(e) => setFeedback(e.target.value)}
-                    placeholder="Describe Advocate Singhania's courtroom strategy, turnaround speed, and result..."
-                    className="w-full p-3 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-amber-500 resize-none"
+                    placeholder="Describe Adv. Utkarsh Pandey's courtroom strategy, responsiveness, and outcome..."
+                    className="w-full p-3.5 rounded-lg bg-[#07080a] border border-white/[0.1] text-stone-100 focus:outline-none focus:border-[#d4a656] resize-none"
                     required
                   />
                 </div>
@@ -210,24 +258,23 @@ export const ClientTestimonials: React.FC<ClientTestimonialsProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsSubmitOpen(false)}
-                    className="px-4 py-2 rounded-lg bg-slate-800 text-slate-300"
+                    className="px-4 py-2 rounded-lg text-stone-300 hover:bg-white/[0.06] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold"
+                    className="btn-brass px-5 py-2 rounded-lg font-semibold disabled:opacity-50 cursor-pointer"
                   >
-                    {isSubmitting ? 'Posting Review...' : 'Publish Testimonial'}
+                    {isSubmitting ? 'Posting...' : 'Publish Review'}
                   </button>
                 </div>
               </form>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         )}
-
-      </div>
+      </AnimatePresence>
     </section>
   );
 };

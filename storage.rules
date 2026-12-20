@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isProfileOwner() {
+      return request.auth != null
+        && (
+          request.auth.uid == 'YOUR_OWNER_FIREBASE_UID'
+          || (request.auth.token.email == 'advutkp@gmail.com' && request.auth.token.email_verified == true)
+        );
+    }
+
+    function isValidImage() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif)');
+    }
+
+    // Advocate portrait, qualification certificates, and achievement/matter exhibits
+    match /profiles/utkarsh-pandey/{allPaths=**} {
+      allow read: if true;
+      allow write: if isProfileOwner() && isValidImage();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

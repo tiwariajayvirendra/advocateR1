@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper: Only the single Profile Holder (Utkarsh Pandey's Firebase Auth UID)
+    // Replace YOUR_OWNER_FIREBASE_UID with the advocate's real UID after creating their account.
+    function isProfileOwner() {
+      return request.auth != null
+        && (
+          request.auth.uid == 'YOUR_OWNER_FIREBASE_UID'
+          || (request.auth.token.email == 'advutkp@gmail.com' && request.auth.token.email_verified == true)
+        );
+    }
+
+    // Single public advocate profile document
+    match /profiles/{profileId} {
+      allow read: if true;
+      allow create, update, delete: if isProfileOwner();
+    }
+
+    // Consultation inquiries submitted by visitors (create-only public, owner-only manage)
+    match /inquiries/{inquiryId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'phone', 'email', 'matterType', 'message', 'createdAt', 'status'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 2500
+        && request.resource.data.status == 'New';
+      allow read, update, delete: if isProfileOwner();
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

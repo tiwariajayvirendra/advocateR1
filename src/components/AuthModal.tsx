@@ -19,6 +19,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { UserAuth } from '../types';
+import clientAvatarImg from '../assets/images/client_avatar_1797742917045.jpg';
 import { api } from '../services/api';
 
 interface AuthModalProps {
@@ -229,7 +230,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         role: 'client',
         provider: 'google',
         token: 'oauth2_gsi_bearer_token_verified_2026',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80'
+        avatar: clientAvatarImg
       };
       setIsLoading(false);
       onLoginSuccess(user);

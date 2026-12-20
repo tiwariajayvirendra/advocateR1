@@ -1,0 +1,9 @@
+export { Header } from '../layout/Header';
+export { Footer } from '../layout/Footer';
+export { HeroSection } from './HeroSection';
+export { AboutSection } from './AboutSection';
+export { PracticeSection } from './PracticeSection';
+export { RecordSection } from './RecordSection';
+export { CorporateSection } from './CorporateSection';
+export { ProcessSection } from './ProcessSection';
+export { ClosingContactSection } from './ClosingContactSection';

@@ -52,7 +52,7 @@ const meetingModes = [
   {
     id: "Urgent Phone Briefing",
     title: "Urgent Direct Telephone Briefing",
-    desc: "Direct telephonic strategic conference with Senior Advocate Singhania.",
+    desc: "Direct telephonic strategic conference with Adv. Utkarsh Pandey.",
     icon: Phone,
     badge: "Immediate"
   },
@@ -448,7 +448,7 @@ export const ConsultationScheduler: React.FC<ConsultationSchedulerProps> = ({
                 <div className="space-y-3 text-xs border-b border-slate-800 pb-4">
                   <div className="flex items-center justify-between">
                     <span className="text-slate-400">Counsel:</span>
-                    <span className="text-white font-medium">Adv. Rajeshwar V. Singhania</span>
+                    <span className="text-white font-medium">Adv. Utkarsh Pandey</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-slate-400">Meeting Format:</span>

@@ -515,7 +515,7 @@ async function startServer() {
         id: "usr-ajay-101",
         email: "ajaytripathi821@gmail.com",
         name: "Ajay Tripathi",
-        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80",
+        avatar: "/src/assets/images/client_avatar_1797742917045.jpg",
         role: "client",
         authProvider: "Google OAuth 2.0 (Verified)",
         chambersAccess: false

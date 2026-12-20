@@ -143,7 +143,7 @@ export async function evaluateCaseViability(params: {
       strategicRecommendations: [
         "Preserve all written email correspondence and stamped transaction vouchers as primary documentary evidence",
         "Seek an ex-parte status quo order to prevent opposing party from creating third-party rights",
-        "Schedule an in-depth strategy consultation with Advocate Singhania to draft the verified petition"
+        "Schedule an in-depth strategy consultation with Adv. Utkarsh Pandey to draft the verified petition"
       ],
       estimatedTimeline: "3 to 6 months for interim relief; 12-18 months for final decree",
       attorneyNotes: "Strong documentary prima facie case. Preponderance of probability is heavily in client's favor provided prompt pre-emptive filings are executed."
@@ -151,7 +151,7 @@ export async function evaluateCaseViability(params: {
   }
 
   try {
-    const prompt = `You are Senior Advocate Rajeshwar Singhania, an elite courtroom counsel.
+    const prompt = `You are Adv. Utkarsh Pandey, an elite courtroom counsel practicing before the Supreme Court of India and High Courts.
 Evaluate the following legal matter:
 - Practice Area: ${practiceArea}
 - Jurisdiction: ${jurisdiction}
@@ -251,7 +251,7 @@ export async function draftCustomClause(params: {
   }
 
   try {
-    const prompt = `You are Senior Counsel Rajeshwar Singhania. Draft a customized, legally rigorous clause for:
+    const prompt = `You are Adv. Utkarsh Pandey. Draft a customized, legally rigorous clause for:
 - Clause Type: ${clauseType}
 - Specific Requirements: ${requirements}
 - Jurisdiction / Seat: ${jurisdiction}
@@ -300,14 +300,14 @@ export async function chatWithLegalAI(messages: { role: 'user' | 'model' | 'syst
   const ai = getAiClient();
   if (!ai) {
     const lastUserMsg = messages[messages.length - 1]?.text || "";
-    return `As Senior Advocate Singhania's AI Legal Counsel Assistant, I have reviewed your inquiry regarding "${lastUserMsg.slice(0, 60)}". 
+    return `As Adv. Utkarsh Pandey's AI Legal Counsel Assistant, I have reviewed your inquiry regarding "${lastUserMsg.slice(0, 60)}". 
 
 Key Legal Assessment:
 1. **Procedural Stance**: Under commercial law and civil jurisprudence, initiating a formal legal notice is typically the statutory precursor before approaching the court for interim relief.
 2. **Documentary Rigor**: Ensure that all contracts, invoices, notices, and payment receipts are preserved in our Secure Client Vault.
-3. **Next Steps**: You may schedule a confidential Google Meet consultation with Advocate Singhania or upload the relevant agreement to our AI Document Analyzer for deep clause-by-clause scrutiny.
+3. **Next Steps**: You may schedule a confidential Google Meet consultation with Adv. Utkarsh Pandey or upload the relevant agreement to our AI Document Analyzer for deep clause-by-clause scrutiny.
 
-*Disclaimer: This AI analysis provides preliminary legal intelligence. For actionable courtroom representation, consult directly with Advocate Singhania in our Chambers.*`;
+*Disclaimer: This AI analysis provides preliminary legal intelligence. For actionable courtroom representation, consult directly with Adv. Utkarsh Pandey in our Chambers.*`;
   }
 
   try {
@@ -320,7 +320,7 @@ Key Legal Assessment:
       model: "gemini-3.7-flash",
       contents: formattedContents,
       config: {
-        systemInstruction: `You are the specialized AI Legal Research Assistant for the Chambers of Advocate Rajeshwar V. Singhania (Senior Advocate, Supreme Court of India & High Courts).
+        systemInstruction: `You are the specialized AI Legal Research Assistant for the Chambers of Adv. Utkarsh Pandey (Advocate, Supreme Court of India & High Courts).
 Provide professional, authoritative, structured, and insightful legal intelligence on commercial disputes, corporate transactions, arbitration, constitutional rights, cyber law, and litigation procedures.
 Structure your answers with:
 - **Key Legal Principles & Statutory Framework**
@@ -333,6 +333,6 @@ Structure your answers with:
     return response.text || "Thank you for your inquiry. Please book a consultation for detailed legal counsel.";
   } catch (err: any) {
     console.error("Legal chat error:", err);
-    return "Thank you for your inquiry. Advocate Singhania's Chambers are available for live consultation booking and document review.";
+    return "Thank you for your inquiry. Adv. Utkarsh Pandey's Chambers are available for live consultation booking and document review.";
   }
 }

@@ -22,6 +22,7 @@ import {
   KeyRound
 } from 'lucide-react';
 import { ClientDocument, SecureMessage, ConsultationBooking, PaymentRecord, UserAuth } from '../types';
+import advocatePortraitImg from '../assets/images/advocate_portrait_1797742916061.jpg';
 import { api } from '../services/api';
 
 interface SecureClientPortalProps {
@@ -128,7 +129,7 @@ export const SecureClientPortal: React.FC<SecureClientPortalProps> = ({
               Attorney-Client Privileged Secure Portal
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
-              Singhania Chambers Client Vault & Docket
+              Chambers Client Vault & Docket
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 font-light">
               End-to-end encrypted document repository, privileged advocate communication, and booking records.
@@ -480,14 +481,15 @@ export const SecureClientPortal: React.FC<SecureClientPortalProps> = ({
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-slate-800 border-2 border-amber-500/40 overflow-hidden">
                   <img
-                    src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=120&auto=format&fit=crop&q=80"
-                    alt="Advocate Singhania"
-                    className="w-full h-full object-cover"
+                    src={advocatePortraitImg}
+                    alt="Adv. Utkarsh Pandey"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <div>
                   <h4 className="font-serif text-sm font-bold text-white flex items-center gap-2">
-                    Adv. Rajeshwar V. Singhania
+                    Adv. Utkarsh Pandey
                     <span className="text-[10px] font-sans px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
                       Privileged Thread
                     </span>
@@ -544,7 +546,7 @@ export const SecureClientPortal: React.FC<SecureClientPortalProps> = ({
                 type="text"
                 value={chatText}
                 onChange={(e) => setChatText(e.target.value)}
-                placeholder="Type privileged inquiry to Senior Counsel Singhania..."
+                placeholder="Type privileged inquiry to Adv. Utkarsh Pandey..."
                 className="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500"
               />
               <button
