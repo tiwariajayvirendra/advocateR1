@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2 } from 'lucide-react';
 import { useAdvocateProfile } from './hooks/useAdvocateProfile';
 import {
@@ -49,17 +50,24 @@ export function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen flex flex-col bg-[#0F1B2D] text-[#1A2332] font-sans">
       {/* Subtle transient confirmation toast */}
-      {toast && (
-        <div
-          role="status"
-          className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-lg bg-[#0F1B2D] text-[#FAF9F6] border border-[#B86A28]/50 shadow-xl text-[13px] flex items-center gap-2.5"
-        >
-          <CheckCircle2 className="w-4 h-4 text-[#D48A45] shrink-0" />
-          <span>{toast}</span>
-        </div>
-      )}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            role="status"
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-lg bg-[#0F1B2D] text-[#FAF9F6] border border-[#B86A28]/50 shadow-xl text-[13px] flex items-center gap-2.5"
+          >
+            <CheckCircle2 className="w-4 h-4 text-[#D48A45] shrink-0" />
+            <span>{toast}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Public Single-Profile Website */}
       <Header
@@ -150,6 +158,7 @@ export function App() {
         />
       )}
     </div>
+    </MotionConfig>
   );
 }
 

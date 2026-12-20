@@ -1,6 +1,13 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { Award, FileText } from 'lucide-react';
 import { AboutInfo, ExperienceItem, QualificationItem } from '../../types/profile';
+import {
+  CurtainReveal,
+  HairlineRule,
+  BrassFocusCard,
+  EDITORIAL_EASE
+} from '../ui/MotionPrimitives';
 
 interface AboutSectionProps {
   about: AboutInfo;
@@ -20,48 +27,77 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   onAddQualification
 }) => {
   return (
-    <section id="about" className="bg-[#FAF9F6] text-[#1A2332] py-20 lg:py-24 border-b border-[#E5E0D8]">
+    <section
+      id="about"
+      className="bg-[#FAF9F6] text-[#1A2332] py-20 lg:py-24 border-b border-[#E5E0D8]"
+    >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-16">
         {/* Section Heading */}
-        <div className="pb-6 border-b border-[#E2DDD4]">
-          <p className="text-[12px] uppercase tracking-[0.14em] text-[#B86A28] font-medium">
-            {about.eyebrow}
-          </p>
-          <h2
-            className="font-serif font-semibold text-[#0F1B2D] tracking-[-0.015em] mt-2"
-            style={{ fontSize: 'clamp(1.85rem, 3vw, 2.5rem)' }}
-          >
-            {about.sectionTitle}
-          </h2>
+        <div className="space-y-4">
+          <div className="space-y-2">
+            <p className="text-[12px] uppercase tracking-[0.14em] text-[#B86A28] font-medium">
+              {about.eyebrow}
+            </p>
+            <CurtainReveal>
+              <h2
+                className="font-serif font-semibold text-[#0F1B2D] tracking-[-0.015em]"
+                style={{ fontSize: 'clamp(1.85rem, 3vw, 2.5rem)' }}
+              >
+                {about.sectionTitle}
+              </h2>
+            </CurtainReveal>
+          </div>
+          <HairlineRule className="h-[1px] bg-[#E2DDD4]" />
         </div>
 
-        {/* Two-column editorial split (Page 2 of PDF) */}
+        {/* Two-column editorial split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left: Bio prose */}
           <div className="lg:col-span-6 space-y-6">
-            <h3 className="font-serif text-2xl sm:text-[1.65rem] font-medium text-[#0F1B2D] leading-[1.3]">
-              {about.headline}
-            </h3>
+            <CurtainReveal delay={0.08}>
+              <h3 className="font-serif text-2xl sm:text-[1.65rem] font-medium text-[#0F1B2D] leading-[1.3]">
+                {about.headline}
+              </h3>
+            </CurtainReveal>
 
-            <div className="space-y-4 text-[15px] text-[#475569] leading-[1.75] max-w-[60ch]">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: 0.14, ease: EDITORIAL_EASE }}
+              className="space-y-4 text-[15px] text-[#475569] leading-[1.75] max-w-[60ch]"
+            >
               {about.paragraphs.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
-            </div>
+            </motion.div>
 
             {motto.length > 0 && (
-              <div className="pt-4 border-t border-[#E5E0D8] flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] uppercase tracking-[0.14em] font-semibold text-[#0F1B2D]">
-                {motto.map((word, idx) => (
-                  <React.Fragment key={word}>
-                    {idx > 0 && <span aria-hidden="true" className="text-[#B86A28]">·</span>}
-                    <span>{word}</span>
-                  </React.Fragment>
-                ))}
+              <div className="space-y-4">
+                <HairlineRule delay={0.18} className="h-[1px] bg-[#E5E0D8]" />
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, delay: 0.26, ease: EDITORIAL_EASE }}
+                  className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] uppercase tracking-[0.14em] font-semibold text-[#0F1B2D]"
+                >
+                  {motto.map((word, idx) => (
+                    <React.Fragment key={word}>
+                      {idx > 0 && (
+                        <span aria-hidden="true" className="text-[#B86A28]">
+                          ·
+                        </span>
+                      )}
+                      <span>{word}</span>
+                    </React.Fragment>
+                  ))}
+                </motion.div>
               </div>
             )}
           </div>
 
-          {/* Right: Professional Experience clean cards (no heavy left border) */}
+          {/* Right: Professional Experience cards with subtle copper hover sheen */}
           <div className="lg:col-span-6 space-y-4">
             <p className="text-[11px] uppercase tracking-[0.14em] text-[#B86A28] font-semibold">
               Professional Experience
@@ -69,8 +105,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
             <div className="space-y-3.5">
               {experiences.map((exp, idx) => (
-                <div
+                <BrassFocusCard
                   key={exp.id}
+                  delay={idx * 0.08}
                   className="p-6 rounded-xl bg-white border border-[#E6E1D8] hover:border-[#C9BFA9] transition-colors"
                 >
                   <div className="flex items-baseline justify-between gap-4">
@@ -89,13 +126,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                       {exp.detail}
                     </p>
                   )}
-                </div>
+                </BrassFocusCard>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Qualifications & Bar Admissions (shown if populated, or subtle prompt for Owner) */}
+        {/* Qualifications & Bar Admissions */}
         {(qualifications.length > 0 || isOwner) && (
           <div className="pt-12 border-t border-[#E2DDD4] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -129,10 +166,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {qualifications.map((q) => (
-                  <div
+                {qualifications.map((q, idx) => (
+                  <BrassFocusCard
                     key={q.id}
-                    className="p-6 rounded-xl bg-white border border-[#E6E1D8] space-y-3 flex flex-col justify-between"
+                    delay={idx * 0.06}
+                    className="p-6 rounded-xl bg-white border border-[#E6E1D8] hover:border-[#C9BFA9] space-y-3 flex flex-col justify-between"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-baseline justify-between gap-3">
@@ -160,7 +198,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                         <span>View Certificate</span>
                       </a>
                     )}
-                  </div>
+                  </BrassFocusCard>
                 ))}
               </div>
             )}

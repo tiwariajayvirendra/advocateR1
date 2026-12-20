@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { ScrollProgressRail } from '../ui/MotionPrimitives';
 
 interface HeaderProps {
   advocateName: string;
@@ -38,6 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
           : 'bg-[#0F1B2D] border-b border-white/[0.06]'
       }`}
     >
+      <ScrollProgressRail />
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}

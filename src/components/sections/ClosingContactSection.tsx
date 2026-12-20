@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { CheckCircle2, Phone, Mail, MapPin, Send } from 'lucide-react';
 import { AdvocateIdentity, ClientInquiry } from '../../types/profile';
+import { CurtainReveal, HairlineRule, EDITORIAL_EASE } from '../ui/MotionPrimitives';
 
 interface ClosingContactSectionProps {
   identity: AdvocateIdentity;
@@ -64,17 +66,24 @@ export const ClosingContactSection: React.FC<ClosingContactSectionProps> = ({
       className="bg-[#0F1B2D] text-[#FAF9F6] py-20 lg:py-24"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-16">
-        {/* Closing Statement (Page 11 of PDF) */}
+        {/* Closing Statement with centered self-drawing copper rule */}
         <div className="text-center max-w-3xl mx-auto space-y-6 pb-14 border-b border-white/[0.1]">
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#D48A45] font-medium">
             {identity.name} · {identity.designation}
           </p>
-          <blockquote
-            className="font-serif font-medium text-[#FAF9F6] leading-[1.3]"
-            style={{ fontSize: 'clamp(1.6rem, 3vw, 2.35rem)' }}
-          >
-            “{identity.closingQuote}”
-          </blockquote>
+          <CurtainReveal>
+            <blockquote
+              className="font-serif font-medium text-[#FAF9F6] leading-[1.3]"
+              style={{ fontSize: 'clamp(1.6rem, 3vw, 2.35rem)' }}
+            >
+              “{identity.closingQuote}”
+            </blockquote>
+          </CurtainReveal>
+          <HairlineRule
+            origin="center"
+            delay={0.18}
+            className="h-[1.5px] w-24 mx-auto bg-[#B86A28]"
+          />
           <p className="text-[12px] uppercase tracking-[0.16em] text-slate-400">
             {identity.motto.join(' · ')}
           </p>
@@ -82,7 +91,13 @@ export const ClosingContactSection: React.FC<ClosingContactSectionProps> = ({
 
         {/* Contact Details + Minimal Inquiry Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          <div className="lg:col-span-5 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+            className="lg:col-span-5 space-y-6"
+          >
             <div className="space-y-2">
               <p className="text-[12px] uppercase tracking-[0.14em] text-[#D48A45] font-medium">
                 Chambers Contact
@@ -125,12 +140,23 @@ export const ClosingContactSection: React.FC<ClosingContactSectionProps> = ({
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: EDITORIAL_EASE }}
+            className="lg:col-span-7"
+          >
             <div className="p-6 sm:p-8 rounded-xl bg-[#132238] border border-white/[0.1]">
               {submitted ? (
-                <div className="py-10 text-center space-y-4">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+                  className="py-10 text-center space-y-4"
+                >
                   <CheckCircle2 className="w-9 h-9 text-[#D48A45] mx-auto" />
                   <h3 className="font-serif text-2xl text-[#FAF9F6]">
                     Inquiry received
@@ -144,7 +170,7 @@ export const ClosingContactSection: React.FC<ClosingContactSectionProps> = ({
                   >
                     Send another inquiry
                   </button>
-                </div>
+                </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -229,18 +255,20 @@ export const ClosingContactSection: React.FC<ClosingContactSectionProps> = ({
                   )}
 
                   <div className="pt-1">
-                    <button
+                    <motion.button
                       type="submit"
+                      whileHover={{ y: -1 }}
+                      whileTap={{ scale: 0.97 }}
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#B86A28] hover:bg-[#a65e21] text-white text-[14px] font-medium transition-colors cursor-pointer"
                     >
                       <Send className="w-4 h-4" />
                       <span>Submit Inquiry</span>
-                    </button>
+                    </motion.button>
                   </div>
                 </form>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

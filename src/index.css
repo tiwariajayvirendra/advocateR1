@@ -58,6 +58,30 @@
   scrollbar-width: none;
 }
 
+/* Subtle restrained copper cursor-sheen for cards */
+.brass-focus-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.brass-focus-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(184, 106, 40, 0.085),
+    transparent 60%
+  );
+}
+
+.brass-focus-card:hover::before {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
